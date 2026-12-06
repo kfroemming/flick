@@ -7,11 +7,11 @@ cask "flick" do
   desc "Trackpad gesture window and tile manager for macOS"
   homepage "https://github.com/kfroemming/flick"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Flick.app"
 
-  postflight do
+  postflight_steps do
     system_command "/usr/bin/xattr",
                    args: ["-cr", "#{appdir}/Flick.app"],
                    sudo: false

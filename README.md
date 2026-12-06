@@ -6,8 +6,7 @@ A native macOS trackpad-gesture window & tile manager. Perform two-finger swipes
 
 ### Option 1: Homebrew Cask
 ```bash
-brew tap kfroemming/flick https://github.com/kfroemming/flick
-brew install --cask flick
+brew install --cask kfroemming/tap/flick
 ```
 
 ### Option 2: One-Line Terminal Install
