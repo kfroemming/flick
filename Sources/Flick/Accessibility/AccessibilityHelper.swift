@@ -32,8 +32,8 @@ struct AdjacentResizeSession {
     let primaryIsFirst: Bool
 }
 
-final class AccessibilityHelper {
-    static let shared = AccessibilityHelper()
+public final class AccessibilityHelper {
+    public static let shared = AccessibilityHelper()
 
     private let systemWide = AXUIElementCreateSystemWide()
     private var savedOriginalFrames: [Int: NSRect] = [:]
@@ -42,12 +42,12 @@ final class AccessibilityHelper {
     private init() {}
 
     @discardableResult
-    func isTrusted(prompt: Bool = false) -> Bool {
+    public func isTrusted(prompt: Bool = false) -> Bool {
         let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: prompt] as CFDictionary
         return AXIsProcessTrustedWithOptions(options)
     }
 
-    func openAccessibilityPreferences() {
+    public func openAccessibilityPreferences() {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)
         }

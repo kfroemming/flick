@@ -105,6 +105,7 @@ final class PreviewOverlayController {
         if let win = overlayWindow {
             if win.frame != screen.frame {
                 win.setFrame(screen.frame, display: true)
+                hostingView?.frame = NSRect(origin: .zero, size: screen.frame.size)
             }
             return
         }

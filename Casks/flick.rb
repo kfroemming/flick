@@ -1,6 +1,6 @@
 cask "flick" do
   version "1.0.0"
-  sha256 "2295bdc2cbb4561294b050259553a771c37d3191248c5f2118ca055d8bc48ee9"
+  sha256 "4ca89259c707b188f00e0b21f125ca30cbc4507a52f42e89139ee7944b831423"
 
   url "https://github.com/kfroemming/flick/releases/download/v#{version}/Flick.zip"
   name "Flick"

@@ -1,4 +1,5 @@
 import AppKit
+import FlickCore
 import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {

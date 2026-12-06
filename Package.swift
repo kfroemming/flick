@@ -10,9 +10,22 @@ let package = Package(
         .executable(name: "Flick", targets: ["Flick"])
     ],
     targets: [
+        .target(
+            name: "FlickCore",
+            path: "Sources/Flick",
+            exclude: ["FlickApp.swift"]
+        ),
         .executableTarget(
             name: "Flick",
-            path: "Sources/Flick"
+            dependencies: ["FlickCore"],
+            path: "Sources/Flick",
+            exclude: ["Accessibility", "Gestures", "Models", "UI"],
+            sources: ["FlickApp.swift"]
+        ),
+        .testTarget(
+            name: "FlickTests",
+            dependencies: ["FlickCore"],
+            path: "Tests/FlickTests"
         )
     ]
 )

@@ -33,14 +33,14 @@ enum ModifierKeyOption: String, CaseIterable, Identifiable {
     }
 }
 
-enum GridPreset: String, CaseIterable, Identifiable {
+public enum GridPreset: String, CaseIterable, Identifiable {
     case twoByTwo = "2x2"
     case threeByTwo = "3x2"
     case threeByThree = "3x3"
 
-    var id: String { rawValue }
+    public var id: String { rawValue }
 
-    var columns: Int {
+    public var columns: Int {
         switch self {
         case .twoByTwo: return 2
         case .threeByTwo: return 3
@@ -48,7 +48,7 @@ enum GridPreset: String, CaseIterable, Identifiable {
         }
     }
 
-    var rows: Int {
+    public var rows: Int {
         switch self {
         case .twoByTwo: return 2
         case .threeByTwo: return 2
@@ -56,7 +56,7 @@ enum GridPreset: String, CaseIterable, Identifiable {
         }
     }
 
-    var displayName: String {
+    public var displayName: String {
         switch self {
         case .twoByTwo: return "2 × 2 Grid"
         case .threeByTwo: return "3 × 2 Grid"
@@ -65,10 +65,10 @@ enum GridPreset: String, CaseIterable, Identifiable {
     }
 }
 
-final class Settings: ObservableObject {
-    static let shared = Settings()
+public final class Settings: ObservableObject {
+    public static let shared = Settings()
 
-    @Published var isEnabled: Bool {
+    @Published public var isEnabled: Bool {
         didSet { UserDefaults.standard.set(isEnabled, forKey: "swish.isEnabled") }
     }
     @Published var hapticFeedback: Bool {
@@ -83,7 +83,7 @@ final class Settings: ObservableObject {
     @Published var modifierKey: ModifierKeyOption {
         didSet { UserDefaults.standard.set(modifierKey.rawValue, forKey: "swish.modifierKey") }
     }
-    @Published var gridPreset: GridPreset {
+    @Published public var gridPreset: GridPreset {
         didSet { UserDefaults.standard.set(gridPreset.rawValue, forKey: "swish.gridPreset") }
     }
     @Published var restoreBeforeMinimize: Bool {
@@ -167,12 +167,12 @@ final class Settings: ObservableObject {
         self.excludedBundleIDs = defaults.stringArray(forKey: "swish.excludedBundleIDs") ?? []
     }
 
-    func isAppExcluded(_ bundleID: String?) -> Bool {
+    public func isAppExcluded(_ bundleID: String?) -> Bool {
         guard let bundleID = bundleID else { return false }
         return excludedBundleIDs.contains(bundleID)
     }
 
-    func toggleExclusion(bundleID: String) {
+    public func toggleExclusion(bundleID: String) {
         if let idx = excludedBundleIDs.firstIndex(of: bundleID) {
             excludedBundleIDs.remove(at: idx)
         } else {

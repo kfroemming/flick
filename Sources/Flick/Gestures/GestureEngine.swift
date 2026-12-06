@@ -2,8 +2,8 @@ import AppKit
 import Carbon
 import Foundation
 
-final class GestureEngine {
-    static let shared = GestureEngine()
+public final class GestureEngine {
+    public static let shared = GestureEngine()
 
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
@@ -14,7 +14,7 @@ final class GestureEngine {
 
     private init() {}
 
-    func start() {
+    public func start() {
         guard eventTap == nil else { return }
 
         let mask: CGEventMask =
@@ -52,7 +52,7 @@ final class GestureEngine {
         CGEvent.tapEnable(tap: tap, enable: true)
     }
 
-    func stop() {
+    public func stop() {
         holdTimer?.invalidate()
         holdTimer = nil
         activeSession = nil
@@ -90,6 +90,15 @@ final class GestureEngine {
         }
 
         if type == .keyDown {
+            let keyCode = Int(event.getIntegerValueField(.keyboardEventKeycode))
+            if keyCode == kVK_Escape, activeSession != nil {
+                holdTimer?.invalidate()
+                holdTimer = nil
+                activeSession = nil
+                lastGestureEndedAt = Date()
+                PreviewOverlayController.shared.hide()
+                return nil
+            }
             if settings.keyboardShortcutsEnabled {
                 return handleKeyDown(event: event)
             }

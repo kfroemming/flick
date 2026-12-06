@@ -1,13 +1,15 @@
 import Combine
 import SwiftUI
 
-struct SettingsView: View {
+public struct SettingsView: View {
     @ObservedObject var settings = Settings.shared
     @State private var isTrusted: Bool = AccessibilityHelper.shared.isTrusted(prompt: false)
     @State private var runningApps: [NSRunningApplication] = []
     private let trustTimer = Timer.publish(every: 1.5, on: .main, in: .common).autoconnect()
 
-    var body: some View {
+    public init() {}
+
+    public var body: some View {
         TabView {
             gesturesTab
                 .tabItem {
