@@ -14,7 +14,6 @@ cask "flick" do
   caveats <<~EOS
     Flick is ad-hoc signed. If macOS Gatekeeper blocks it on first launch, run:
       xattr -cr /Applications/Flick.app
-    (Or install with: brew install --cask --no-quarantine kfroemming/tap/flick)
   EOS
 
   zap trash: [
