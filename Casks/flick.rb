@@ -13,7 +13,7 @@ cask "flick" do
 
   postflight_steps do
     system_command "/usr/bin/xattr",
-                   args: ["-cr", "#{appdir}/Flick.app"],
+                   args: ["-cr", "/Applications/Flick.app"],
                    sudo: false
   end
 
