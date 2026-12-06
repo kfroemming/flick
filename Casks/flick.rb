@@ -11,11 +11,11 @@ cask "flick" do
 
   app "Flick.app"
 
-  postflight_steps do
-    system_command "/usr/bin/xattr",
-                   args: ["-cr", "/Applications/Flick.app"],
-                   sudo: false
-  end
+  caveats <<~EOS
+    Flick is ad-hoc signed. If macOS Gatekeeper blocks it on first launch, run:
+      xattr -cr /Applications/Flick.app
+    (Or install with: brew install --cask --no-quarantine kfroemming/tap/flick)
+  EOS
 
   zap trash: [
     "~/Library/Preferences/com.local.FlickTileManager.plist",
